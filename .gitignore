@@ -1,0 +1,22 @@
+# Rust / Tauri
+target/
+src-tauri/target/
+
+# Node
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Ollama models (不要提交模型文件)
+models/
+*.gguf
+
+# Env
+.env
+.env.local
