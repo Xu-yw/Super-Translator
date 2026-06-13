@@ -4,8 +4,10 @@
  * 负责：用户输入处理、Tauri 命令调用、UI 状态管理、
  *       语言自动检测、翻译引擎切换、划词翻译接收
  */
-const { invoke } = window.__TAURI__?.core ?? {};
-const { listen } = window.__TAURI__?.event ?? {};
+// Tauri v2 withGlobalTauri: 所有 API 都在 window.__TAURI__.core 命名空间下
+const tauriCore = window.__TAURI__?.core ?? {};
+const invoke = tauriCore.invoke;
+const listen = tauriCore.listen;
 
 // ===== DOM 引用 =====
 const el = {
