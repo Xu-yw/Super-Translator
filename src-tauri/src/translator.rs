@@ -101,7 +101,7 @@ pub async fn translate_local(text: String) -> Result<TranslateResult, String> {
 
     let client = reqwest::Client::new();
     let request_body = OllamaRequest {
-        model: "ali6parmak/hy-mt1.5:1.8b".to_string(),
+        model: "MedAIBase/Tencent-HY-MT1.5:1.8b".to_string(),
         prompt,
         stream: false,
     };
