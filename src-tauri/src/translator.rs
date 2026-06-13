@@ -226,7 +226,7 @@ pub async fn check_ollama_status() -> Result<OllamaStatus, String> {
                 response
                     .text()
                     .await
-                    .map(|body| body.contains("hy-mt1.5") || body.contains("hy-mt"))
+                    .map(|body| body.to_lowercase().contains("hy-mt1.5") || body.to_lowercase().contains("hy-mt"))
                     .unwrap_or(false)
             } else {
                 false
