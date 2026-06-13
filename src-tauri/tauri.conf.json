@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-config-schema/schema.json",
+  "productName": "SuperTranslator",
+  "version": "0.1.0",
+  "identifier": "com.supertranslator.app",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "SuperTranslator",
+        "label": "main",
+        "width": 520,
+        "height": 380,
+        "resizable": true,
+        "decorations": true,
+        "center": true,
+        "visible": true
+      }
+    ],
+    "trayIcon": {
+      "iconPath": "icons/icon.png",
+      "tooltip": "SuperTranslator",
+      "showMenuOnLeftClick": false
+    },
+    "security": {
+      "csp": null
+    }
+  },
+  "plugins": {
+    "global-shortcut": {
+      "shortcuts": []
+    },
+    "clipboard-manager": {}
+  }
+}

@@ -1,0 +1,22 @@
+[package]
+name = "super-translator"
+version = "0.1.0"
+description = "极简桌面中英翻译工具"
+authors = ["xyw"]
+edition = "2021"
+
+[lib]
+name = "super_translator_lib"
+crate-type = ["staticlib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-clipboard-manager = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", features = ["json"] }
+tokio = { version = "1", features = ["full"] }

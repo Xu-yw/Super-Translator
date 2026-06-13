@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuperTranslator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 头部 -->
+    <div class="header">
+      <span class="logo">SuperTranslator</span>
+      <div class="header-right">
+        <span id="engine-badge" class="badge badge-local">本地</span>
+        <button id="engine-toggle" class="toggle-btn" title="切换翻译引擎">⇄</button>
+      </div>
+    </div>
+
+    <!-- 输入区 -->
+    <div class="input-area">
+      <textarea
+        id="input-text"
+        placeholder="输入中文或英文，按 Ctrl+Enter 翻译..."
+        rows="4"
+        autofocus
+      ></textarea>
+      <div class="input-footer">
+        <span id="lang-hint" class="lang-hint">自动检测语言</span>
+        <span id="char-count" class="char-count">0</span>
+      </div>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div class="action-bar">
+      <button id="translate-btn" class="btn-primary">翻译 Enter</button>
+      <button id="copy-btn" class="btn-secondary" disabled>复制结果</button>
+      <button id="clear-btn" class="btn-ghost">清空</button>
+    </div>
+
+    <!-- 结果区 -->
+    <div class="result-area" id="result-area">
+      <div id="result-placeholder" class="result-placeholder">
+        翻译结果将显示在这里
+      </div>
+      <div id="result-content" class="result-content" style="display:none;">
+        <div id="result-text" class="result-text"></div>
+        <div class="result-meta">
+          <span id="result-source" class="result-source"></span>
+          <span id="result-time" class="result-time"></span>
+        </div>
+      </div>
+      <div id="result-loading" class="result-loading" style="display:none;">
+        <span class="spinner"></span>
+        <span id="loading-text">翻译中...</span>
+      </div>
+    </div>
+
+    <!-- 状态栏 -->
+    <div class="status-bar">
+      <span id="status-text" class="status-text">就绪</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
