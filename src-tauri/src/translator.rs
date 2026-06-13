@@ -146,16 +146,25 @@ pub async fn translate_local(text: String) -> Result<TranslateResult, String> {
 pub async fn translate_cloud(text: String) -> Result<TranslateResult, String> {
     let api_key = std::env::var("DEEPSEEK_API_KEY")
         .unwrap_or_else(|_| {
-            std::fs::read_to_string("../.env")
-                .unwrap_or_default()
-                .lines()
-                .find(|line| line.starts_with("deepseek_api_key="))
-                .map(|line| {
-                    line.trim_start_matches("deepseek_api_key=")
-                        .trim_matches('"')
-                        .to_string()
-                })
-                .unwrap_or_default()
+            let exe_dir = std::env::current_exe()
+                .ok()
+                .and_then(|p| p.parent().map(|d| d.to_path_buf()));
+            let mut paths = vec!["../.env".to_string(), "../../.env".to_string(), "../../../.env".to_string()];
+            if let Some(ref dir) = exe_dir {
+                paths.push(dir.join(".env").to_string_lossy().to_string());
+                paths.push(dir.join("../.env").to_string_lossy().to_string());
+                paths.push(dir.join("../../.env").to_string_lossy().to_string());
+                paths.push(dir.join("../../../.env").to_string_lossy().to_string());
+            }
+            for p in &paths {
+                if let Ok(c) = std::fs::read_to_string(p) {
+                    if let Some(l) = c.lines().find(|l| l.starts_with("deepseek_api_key=")) {
+                        let k = l.trim_start_matches("deepseek_api_key=").trim_matches('"').to_string();
+                        if !k.is_empty() { return k; }
+                    }
+                }
+            }
+            String::new()
         });
 
     if api_key.is_empty() {
