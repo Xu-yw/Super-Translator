@@ -29,10 +29,5 @@
       "csp": null
     }
   },
-  "plugins": {
-    "global-shortcut": {
-      "shortcuts": []
-    },
-    "clipboard-manager": {}
-  }
+  "plugins": {}
 }

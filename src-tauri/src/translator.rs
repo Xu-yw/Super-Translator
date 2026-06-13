@@ -103,16 +103,6 @@ fn build_translation_prompt(text: &str) -> String {
     }
 }
 
-/// 检测文本是否主要为中文
-fn is_primarily_chinese(text: &str) -> bool {
-    let total_chars: usize = text.chars().filter(|c| c.is_alphabetic() || (*c as u32) > 0x2000).count();
-    if total_chars == 0 {
-        return false;
-    }
-    let chinese_chars: usize = text.chars().filter(|c| (*c as u32) > 0x4E00).count();
-    chinese_chars as f64 / total_chars as f64 > 0.3
-}
-
 // ===== Tauri 命令 =====
 
 /// 使用本地 Ollama 模型翻译
