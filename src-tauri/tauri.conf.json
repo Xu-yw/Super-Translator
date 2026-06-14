@@ -24,19 +24,17 @@
       {
         "title": "SuperTranslator",
         "label": "main",
-        "width": 520,
-        "height": 380,
+        "width": 660,
+        "height": 260,
         "resizable": true,
-        "decorations": true,
+        "decorations": false,
+        "transparent": false,
+        "skipTaskbar": true,
         "center": true,
-        "visible": true
+        "visible": true,
+        "alwaysOnTop": true
       }
     ],
-    "trayIcon": {
-      "iconPath": "icons/icon.png",
-      "tooltip": "SuperTranslator",
-      "showMenuOnLeftClick": false
-    },
     "security": {
       "csp": null
     }

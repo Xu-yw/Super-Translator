@@ -1,0 +1,25 @@
+﻿<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="152" y1="84" x2="872" y2="944" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="0.58" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="216" y1="160" x2="808" y2="856" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="36" stdDeviation="38" flood-color="#020617" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect x="80" y="80" width="864" height="864" rx="228" fill="url(#bg)" filter="url(#shadow)"/>
+  <rect x="126" y="126" width="772" height="772" rx="190" fill="url(#shine)"/>
+  <path d="M330 690 440 330h88l110 360h-78l-22-82H428l-22 82h-76Zm116-150h74l-37-139-37 139Z" fill="#ffffff"/>
+  <path d="M296 285h226" stroke="#ffffff" stroke-width="48" stroke-linecap="round" opacity="0.92"/>
+  <path d="M409 246v78" stroke="#ffffff" stroke-width="48" stroke-linecap="round" opacity="0.92"/>
+  <path d="M678 344h-118l54 54" fill="none" stroke="#dffdf7" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M346 744h118l-54-54" fill="none" stroke="#dffdf7" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M666 530c0 108-72 190-172 210" fill="none" stroke="#dffdf7" stroke-width="40" stroke-linecap="round" opacity="0.9"/>
+  <path d="M358 494c0-108 72-190 172-210" fill="none" stroke="#dffdf7" stroke-width="40" stroke-linecap="round" opacity="0.9"/>
+</svg>

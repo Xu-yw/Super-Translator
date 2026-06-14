@@ -1,3 +1,9 @@
+<!--
+  SuperTranslator · 现代简约对话框
+  - 桌面级浅色浮窗，参考 Codex 输入框的低干扰交互
+  - 保留所有前端和 Tauri 后端依赖的元素 ID，避免破坏划词翻译
+  - 主体：输入区 / 结果区 / 底部工具栏
+-->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -7,60 +13,131 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-container">
-    <!-- 头部 -->
-    <div class="header">
-      <span class="logo">SuperTranslator</span>
-      <div class="header-right">
-        <span id="engine-badge" class="badge badge-local">本地</span>
-        <button id="engine-toggle" class="toggle-btn" title="切换翻译引擎">⇄</button>
-      </div>
-    </div>
-
-    <!-- 输入区 -->
-    <div class="input-area">
-      <textarea
-        id="input-text"
-        placeholder="输入中文或英文，按 Ctrl+Enter 翻译..."
-        rows="4"
-        autofocus
-      ></textarea>
-      <div class="input-footer">
-        <span id="lang-hint" class="lang-hint">自动检测语言</span>
-        <span id="char-count" class="char-count">0</span>
-      </div>
-    </div>
-
-    <!-- 操作按钮 -->
-    <div class="action-bar">
-      <button id="translate-btn" class="btn-primary">翻译 Enter</button>
-      <button id="copy-btn" class="btn-secondary" disabled>复制结果</button>
-      <button id="clear-btn" class="btn-ghost">清空</button>
-    </div>
-
-    <!-- 结果区 -->
-    <div class="result-area" id="result-area">
-      <div id="result-placeholder" class="result-placeholder">
-        翻译结果将显示在这里
-      </div>
-      <div id="result-content" class="result-content" style="display:none;">
-        <div id="result-text" class="result-text"></div>
-        <div class="result-meta">
-          <span id="result-source" class="result-source"></span>
-          <span id="result-time" class="result-time"></span>
+  <main class="dialog-shell">
+    <!-- 顶部：产品信息与置顶开关 -->
+    <header class="dialog-header">
+      <div class="brand-block" data-tauri-drag-region>
+        <div class="brand-title">SuperTranslator</div>
+        <div class="brand-subtitle">
+          <span id="source-lang">输入</span>
+          <span class="dot-separator">→</span>
+          <span id="target-lang">译文</span>
+          <span class="dot-separator">·</span>
+          <span id="current-model-label">DeepSeek Cloud</span>
         </div>
       </div>
-      <div id="result-loading" class="result-loading" style="display:none;">
-        <span class="spinner"></span>
-        <span id="loading-text">翻译中...</span>
-      </div>
-    </div>
 
-    <!-- 状态栏 -->
-    <div class="status-bar">
-      <span id="status-text" class="status-text">就绪</span>
+      <button id="pin-toggle" class="icon-button pin-active" title="已置顶，点击取消" aria-label="取消钉住窗口" aria-pressed="true">
+        <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14.7 3.9 20.1 9.3 18.7 10.7 17.6 9.6 13.2 14 13.4 18.4 11.9 19.9 8.6 16.6 4.7 20.5 3.5 19.3 7.4 15.4 4.1 12.1 5.6 10.6 10 10.8 14.4 6.4 13.3 5.3 14.7 3.9Z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- 主体：输入与输出 -->
+    <section class="translation-card">
+      <textarea
+        id="input-text"
+        class="composer-input"
+        placeholder="输入或粘贴文本，按 Enter 翻译，Shift + Enter 换行"
+        rows="4"
+        autofocus
+        spellcheck="false"
+      ></textarea>
+
+      <div class="result-area" id="result-area" hidden>
+        <!-- 初始占位 -->
+        <div id="result-placeholder" class="result-placeholder">
+          <span class="placeholder-dot"></span>
+          <span class="placeholder-text">译文会显示在这里</span>
+        </div>
+
+        <!-- 加载状态 -->
+        <div id="result-loading" class="result-loading" style="display:none;">
+          <span class="loading-dots" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span id="loading-text" class="loading-text">DeepSeek 正在翻译…</span>
+        </div>
+
+        <!-- 翻译结果 -->
+        <div id="result-content" class="result-content" style="display:none;">
+          <div id="result-text" class="result-text"></div>
+        </div>
+      </div>
+
+      <!-- 底部：状态、快捷操作与发送按钮 -->
+      <footer class="composer-toolbar">
+        <div class="toolbar-meta">
+          <span id="status-text" class="status-chip">就绪</span>
+          <span id="lang-hint" class="meta-chip">等待输入</span>
+          <span class="meta-chip">
+            <span id="char-count">0</span><span> 字</span>
+          </span>
+          <span class="meta-chip result-meta">
+            <span id="result-source" class="result-source"></span>
+            <span id="result-sep" class="meta-sep" style="display:none;">·</span>
+            <span id="result-time" class="meta-time"></span>
+          </span>
+        </div>
+
+        <div class="toolbar-actions">
+          <button id="settings-btn" class="tool-button" title="设置模型">设置</button>
+          <select id="model-select" class="model-select" title="选择模型" aria-label="选择翻译模型"></select>
+          <button id="copy-btn" class="tool-button" disabled title="复制译文">复制</button>
+          <button id="clear-btn" class="tool-button" title="清空">清空</button>
+          <button id="translate-btn" class="send-button" title="翻译">
+            <span class="send-icon">↑</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 设置：模型配置 -->
+    <div id="settings-modal" class="settings-modal" hidden>
+      <div class="settings-backdrop" data-settings-close></div>
+      <section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <header class="settings-header">
+          <div>
+            <h2 id="settings-title">模型设置</h2>
+            <p>配置国内 OpenAI 兼容模型，base_url 建议填写到 /v1。</p>
+          </div>
+          <button id="settings-close" class="icon-button" title="关闭设置" aria-label="关闭设置">×</button>
+        </header>
+
+        <div class="settings-body">
+          <aside class="settings-list" id="settings-model-list"></aside>
+
+          <form id="settings-form" class="settings-form">
+            <label>
+              <span>显示名称</span>
+              <input id="settings-name" type="text" placeholder="例如：DeepSeek / Qwen / Kimi">
+            </label>
+            <label>
+              <span>base_url</span>
+              <input id="settings-base-url" type="url" placeholder="https://api.example.com/v1">
+            </label>
+            <label>
+              <span>api_key</span>
+              <input id="settings-api-key" type="password" placeholder="留空时默认 DeepSeek 会继续读取 .env">
+            </label>
+            <label>
+              <span>model</span>
+              <input id="settings-model-name" type="text" placeholder="例如：deepseek-v4-flash / qwen-plus">
+            </label>
+
+            <div class="settings-actions">
+              <button id="settings-add" class="tool-button" type="button" title="新增模型" aria-label="新增模型">+</button>
+              <button id="settings-save" class="tool-button primary" type="submit">保存</button>
+              <button id="settings-delete" class="tool-button danger" type="button">删除</button>
+            </div>
+          </form>
+        </div>
+      </section>
     </div>
-  </div>
+  </main>
 
   <script src="app.js"></script>
 </body>
